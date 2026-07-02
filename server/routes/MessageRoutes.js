@@ -1,0 +1,13 @@
+import express from 'express'
+import {protect} from '../middlewares/auth.js'
+import { imageMessageController, textMessageController } from '../controllers/MessageController.js'
+ 
+const messageRouter = express.Router()
+
+messageRouter.post('/text' , protect, textMessageController)
+messageRouter.post('/image' , (req, res, next)=>{
+  next();
+}, protect, imageMessageController)
+
+
+export default messageRouter;
